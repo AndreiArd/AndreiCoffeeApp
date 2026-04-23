@@ -1,0 +1,11 @@
+
+/* this class will pe applied on the whole windows & all its children */
+
+@font-face {
+    font-family: 'Outfit Bold';
+    src: url('fonts/Outfit-Bold.ttf');
+}
+
+.root {
+    -fx-font-family: 'Outfit Bold';
+}

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane fx:id="mainPane" focusTraversable="true" onKeyPressed="#onKeyPressed" prefHeight="700.0" prefWidth="1000.0" stylesheets="@/style.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.andrei.coffee.andreicoffeeapp.controller.ClientGameController">
+    <children>
+        <Canvas fx:id="backgroundCanvas" height="700.0" width="1000.0" />
+
+        <HBox alignment="CENTER_LEFT" layoutX="30.0" layoutY="15.0" prefHeight="60.0" prefWidth="940.0" spacing="20.0" style="-fx-background-color: #111111; -fx-border-color: #C4A484; -fx-border-radius: 5; -fx-background-radius: 5; -fx-padding: 10 20 10 20;">
+            <children>
+                <Button focusTraversable="false" mnemonicParsing="false" onAction="#onBackToDashboard" prefHeight="35.0" prefWidth="80.0" style="-fx-background-color: transparent; -fx-text-fill: #C4A484; -fx-border-color: #C4A484; -fx-border-radius: 5;" text="&lt; Back" />
+
+                <VBox alignment="CENTER_LEFT" prefWidth="250.0">
+                    <Label style="-fx-text-fill: #C4A484; -fx-font-size: 14px;" text="Welcome," />
+                    <Label fx:id="usernameLabel" style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;" text="Username" />
+                </VBox>
+                <VBox alignment="CENTER" prefWidth="200.0">
+                    <Label style="-fx-text-fill: #C4A484; -fx-font-size: 14px;" text="Loyalty Points" />
+                    <Label fx:id="pointsLabel" style="-fx-text-fill: #4cd137; -fx-font-size: 20px; -fx-font-weight: bold;" text="0" />
+                </VBox>
+                <VBox alignment="CENTER_RIGHT" prefWidth="200.0">
+                    <Label style="-fx-text-fill: #C4A484; -fx-font-size: 14px;" text="Game Highscore" />
+                    <Label fx:id="highscoreLabel" style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;" text="0" />
+                </VBox>
+            </children>
+        </HBox>
+
+        <VBox layoutX="30.0" layoutY="100.0" prefHeight="550.0" prefWidth="280.0" spacing="20.0" style="-fx-background-color: #111111; -fx-border-color: #C4A484; -fx-border-radius: 5; -fx-padding: 20;">
+            <children>
+                <Label style="-fx-font-size: 24px; -fx-text-fill: white; -fx-font-weight: bold;" text="Coffee Snake" />
+                <Label style="-fx-text-fill: #888888; -fx-font-size: 14px;" text="Use W, A, S, D or Arrows to move. Eat coffee beans to earn loyalty points!" wrapText="true" />
+
+                <VBox alignment="CENTER" prefHeight="100.0" style="-fx-border-color: #C4A484; -fx-border-radius: 5; -fx-background-color: #000000;">
+                    <Label style="-fx-text-fill: #C4A484; -fx-font-size: 16px;" text="Current Score" />
+                    <Label fx:id="scoreLabel" style="-fx-font-size: 36px; -fx-text-fill: #4cd137; -fx-font-weight: bold;" text="0" />
+                </VBox>
+
+                <Label fx:id="gameOverLabel" alignment="CENTER" prefWidth="240.0" style="-fx-font-size: 18px; -fx-text-fill: red; -fx-font-weight: bold;" text="GAME OVER!" visible="false" />
+
+                <Button focusTraversable="false" mnemonicParsing="false" onAction="#onStartGame" prefHeight="45.0" prefWidth="240.0" style="-fx-font-size: 16px; -fx-background-color: #C4A484; -fx-text-fill: #000000; -fx-font-weight: bold; -fx-border-radius: 5;" text="Start / Restart Game" />
+            </children>
+        </VBox>
+
+        <VBox layoutX="350.0" layoutY="100.0" style="-fx-border-color: #C4A484; -fx-border-width: 2;">
+            <children>
+                <Canvas fx:id="gameCanvas" height="540.0" width="540.0" />
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>
